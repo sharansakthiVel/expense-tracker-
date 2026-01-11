@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+   
+    <title>Expense Tracker</title>
+      
+   
+        
+  
+    
+     <h2 style="color:rgb(19, 195, 215); background-color: rgb(255, 241, 241);">Monthly Expense Tracker</h2>
+     
+    
+      
+    <style>
+        body {
+            background-color: rgba(71, 147, 157, 0.934);
+            font-family: Arial;
+        }
+
+        .box {
+            width: 400px;
+            margin: auto;
+            padding: 15px;
+            background-color: rgb(255, 250, 250);
+            border: 2px solid rgb(240, 226, 144);
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 5px;
+        }
+
+        h2, h3 {
+            text-align: center;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .delete {
+            color: red;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Monthly Expense Tracker</h2>
+
+    <table border="1">
+        <tr>
+            <td>Monthly Income</td>
+            <td><input type="number" id="income"></td>
+        </tr>
+
+        <tr>
+            <td>Expense Description</td>
+            <td><input type="text" id="ename"></td>
+        </tr>
+
+        <tr>
+            <td>Expense Amount</td>
+            <td><input type="number" id="eamount"></td>
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="addExpense()">Add Expense</button>
+            </td>
+        </tr>
+    </table>
+
+    <h3>Expenses</h3>
+    <ul id="elist"></ul>
+
+    <div class="result">
+        Total Expenses: ₹ <span id="total">0</span><br>
+        Savings: ₹ <span id="savings">0</span>
+    </div>
+
+</div>
+
+<script>
+    let total = 0;
+
+    function addExpense() {
+        let name = ename.value;
+        let amt = Number(eamount.value);
+
+        if (name === "" || amt === 0) {
+            alert("Enter expense details");
+            return;
+        }
+
+        let li = document.createElement("li");
+        li.innerHTML = name + " - ₹" + amt +
+            " <span class='delete' onclick='remove(this," + amt + ")'>X</span>";
+
+        elist.appendChild(li);
+
+        total += amt;
+        totalSpan();
+    }
+
+    function remove(el, amt) {
+        el.parentElement.remove();
+        total -= amt;
+        totalSpan();
+    }
+
+    function totalSpan() {
+        total.innerText = total;
+        let income = Number(document.getElementById("income").value);
+        savings.innerText = income - total;
+    }
+</script>
+
+</body>
+</html>
